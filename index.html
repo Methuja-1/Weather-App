@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Studio — Live Forecast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="text-slate-100 antialiased">
+    <div class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="brand-logo">☀</div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white">Weather Studio</h1>
+                    <p class="text-xs text-slate-400">Live Weather &amp; 5-Day Forecast • Open-Meteo</p>
+                </div>
+            </div>
+
+            <!-- Quick Cities -->
+            <div class="flex flex-wrap gap-2 text-xs">
+                <button type="button" class="city-btn" data-city="Colombo">Colombo</button>
+                <button type="button" class="city-btn" data-city="Kandy">Kandy</button>
+                <button type="button" class="city-btn" data-city="Galle">Galle</button>
+                <button type="button" class="city-btn" data-city="Tokyo">Tokyo</button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <form id="searchForm" class="flex gap-2">
+            <input id="cityInput"
+                   type="text"
+                   placeholder="Search city (e.g., Matara, Colombo, London)..."
+                   class="flex-grow bg-slate-900/90 border border-slate-800 focus:border-sky-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition" />
+            <button type="submit"
+                    class="px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition active:scale-95">
+                Search
+            </button>
+        </form>
+
+        <!-- Status / Error -->
+        <div id="statusMsg" class="hidden rounded-2xl bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-sm text-rose-300"></div>
+
+        <!-- Current Weather Card -->
+        <section class="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <p id="placeLabel" class="text-sm font-medium text-sky-400">Loading...</p>
+                <div class="flex items-end gap-3">
+                    <span id="tempVal" class="font-mono text-6xl font-extrabold text-white">--°</span>
+                    <span id="condLabel" class="text-base text-slate-300 pb-2">--</span>
+                </div>
+                <p id="updatedAt" class="text-xs text-slate-500 pt-1">Fetching live data...</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:w-80 text-center">
+                <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+                    <p class="text-[11px] text-slate-400">Feels Like</p>
+                    <p id="feelsVal" class="font-mono text-lg font-bold text-white mt-1">--°</p>
+                </div>
+                <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+                    <p class="text-[11px] text-slate-400">Humidity</p>
+                    <p id="humidVal" class="font-mono text-lg font-bold text-emerald-400 mt-1">--%</p>
+                </div>
+                <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+                    <p class="text-[11px] text-slate-400">Wind</p>
+                    <p id="windVal" class="font-mono text-lg font-bold text-sky-400 mt-1">--</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hourly Temperature Chart -->
+        <section class="rounded-3xl bg-slate-900/75 border border-slate-800 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Next 24 Hours Temperature (°C)</h2>
+                <span class="text-xs font-mono text-sky-400">Hourly Trend</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="hourlyChart"></canvas>
+            </div>
+        </section>
+
+        <!-- 5-Day Forecast -->
+        <section class="space-y-3">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 px-1">5-Day Forecast</h2>
+            <div id="forecastGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+﻿body {
+    background-color: #070d1a;
+    background-image: radial-gradient(at 10% 0%, rgba(56, 189, 248, 0.16) 0px, transparent 48%), radial-gradient(at 90% 10%, rgba(16, 185, 129, 0.12) 0px, transparent 45%), radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.10) 0px, transparent 55%);
+    min-height: 100vh;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #38bdf8, #34d399);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #020617;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.22);
+}
+
+.city-btn {
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid #1e293b;
+    color: #e2e8f0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+    .city-btn:hover {
+        background: #1e293b;
+        border-color: #38bdf8;
+    }
+
+.chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+}
